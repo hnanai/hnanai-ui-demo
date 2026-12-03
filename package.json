@@ -7,10 +7,12 @@
   "scripts": {
     "dev": "vite --port 5190 --strictPort",
     "build": "vue-tsc --noEmit && vite build",
-    "preview": "vite preview --port 4190 --strictPort"
+    "preview": "vite preview --port 4190 --strictPort",
+    "pkg:npm": "node scripts/switch-pkg.mjs npm",
+    "pkg:local": "node scripts/switch-pkg.mjs local"
   },
   "dependencies": {
-    "@hnanai/hn-ui": "file:../packages/hn-ui/hnanai-hn-ui-0.1.0.tgz",
+    "@hnanai/hn-ui": "^0.1.0",
     "vue": "^3.5.12"
   },
   "devDependencies": {

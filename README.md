@@ -42,17 +42,28 @@ import { HnButton, HnTag } from '@hnanai/hn-ui'
 </script>
 ```
 
-## 依赖来源
+## 依赖来源（双通道）
+
+默认走 **npm 线上包**，这也是仓库提交时的状态：
 
 ```jsonc
-// 组件库发布前：使用本地 tarball（内容与线上包完全一致）
-"@hnanai/hn-ui": "file:../packages/hn-ui/hnanai-hn-ui-0.1.0.tgz"
-
-// 组件库发布后：改为线上版本号
 "@hnanai/hn-ui": "^0.1.0"
 ```
 
-> 本仓库作为独立项目，正常使用时应指向线上版本：
+如果需要在组件库尚未发新版的阶段做本地联调，可以用脚本切到**本地 tarball**通道：
+
+```bash
+npm run pkg:local   # 切到 file:../packages/hn-ui/hnanai-hn-ui-0.1.0.tgz
+npm run dev
+
+npm run pkg:npm     # 验证完切回 npm registry（提交前务必执行）
+```
+
+脚本会自动改写 `package.json`、丢弃 lock 中旧的解析记录并重新 `npm install`，避免 npm 复用上一通道的 `resolved`。两条通道安装到的都是 `dist/` 产物，区别只在来源。
+
+> 本地通道依赖 `../packages/hn-ui` 存在，且 tarball 需由组件库仓库的 `pnpm pack` 生成；单独 clone 本仓库时该目录不存在，只能用默认的线上包。
+>
+> 作为独立消费者，标准用法是：
 >
 > ```bash
 > npm i @hnanai/hn-ui@latest
